@@ -145,6 +145,8 @@ def load_csv(path: str) -> ShiftScript:
     earliest = min(known) if known else 0.0
 
     tickets: list[Ticket] = []
+    seen_ids: set[str] = set()
+    renamed = 0
     for index, (row, stamp) in enumerate(zip(kept, stamps, strict=True)):
         created_min = index * 5 if stamp is None else int((stamp - earliest) // 60)
         title = _pick(row, _TITLE_HEADERS)
@@ -154,9 +156,19 @@ def load_csv(path: str) -> ShiftScript:
             severity = _normalize_severity(severity_raw, from_priority=False)
         else:
             severity = _normalize_severity(_pick(row, _PRIORITY_HEADERS), from_priority=True)
+        ticket_id = _pick(row, _ID_HEADERS) or f"CSV-{index + 1:04d}"
+        if ticket_id in seen_ids:
+            # The engine keys its queue by id; a duplicate would silently
+            # overwrite the earlier row. Keep both, disambiguated.
+            renamed += 1
+            suffix = 2
+            while f"{ticket_id}-{suffix}" in seen_ids:
+                suffix += 1
+            ticket_id = f"{ticket_id}-{suffix}"
+        seen_ids.add(ticket_id)
         tickets.append(
             Ticket(
-                id=_pick(row, _ID_HEADERS) or f"CSV-{index + 1:04d}",
+                id=ticket_id,
                 created_min=created_min,
                 title=title or body,
                 body=body or title,
@@ -166,6 +178,9 @@ def load_csv(path: str) -> ShiftScript:
                 truth=None,
             )
         )
+
+    if renamed:
+        logger.warning("load_csv: renamed %d duplicate ticket id(s)", renamed)
 
     tickets.sort(key=lambda ticket: ticket.created_min)  # stable: file order breaks ties
     max_created = max((ticket.created_min for ticket in tickets), default=0)

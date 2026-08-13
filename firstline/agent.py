@@ -18,6 +18,7 @@ only ever sees ``Ticket.public_view()`` — never ``Ticket.truth``.
 from __future__ import annotations
 
 import json
+import math
 import random
 import re
 
@@ -155,7 +156,12 @@ class TriageAgent:
             escalate = _coerce_bool(data.get("escalate", False))
             resolve = _coerce_bool(data.get("resolve", False))
             rationale = str(data.get("rationale", ""))
-            confidence = max(0.0, min(1.0, float(data.get("confidence", 0.0))))
+            confidence = float(data.get("confidence", 0.0))
+            if not math.isfinite(confidence):
+                # json.loads accepts bare NaN/Infinity; a NaN would clamp to 1.0
+                # and sail past the low-confidence honesty escalation.
+                raise ValueError("non-finite confidence")
+            confidence = max(0.0, min(1.0, confidence))
             return TriageDecision(
                 ticket_id=ticket.id,
                 root_cause=root_cause,

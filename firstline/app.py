@@ -125,8 +125,11 @@ class RunHolder:
 
     def stop(self) -> bool:
         """Signal the runner to exit and wait briefly for it; return prior liveness."""
-        thread = self.thread
-        flag = self.stop_flag
+        with self.lock:
+            # Snapshot under the lock so a concurrent start() cannot hand us the
+            # old thread paired with the NEW run's stop flag.
+            thread = self.thread
+            flag = self.stop_flag
         was_running = thread is not None and thread.is_alive()
         flag.set()
         if thread is not None:
@@ -170,6 +173,8 @@ class RunHolder:
             state = engine.state()
             if isinstance(state, dict):
                 base.update(state)
+            # engine.state() exposes "recent_events"; the dashboard reads "events".
+            base["events"] = base.get("recent_events") or []
             run_info = dict(self.run_info) if self.run_info is not None else None
             base["running"] = self.running
             base["finished"] = bool(engine.finished)
@@ -507,17 +512,18 @@ function asList(x){
   return [];
 }
 function normItem(it){
-  var t = (it && typeof it.ticket === "object" && it.ticket) ? it.ticket : (it || {});
-  var d = it && it.decision ? it.decision : null;
-  var status = String((it && it.status) || "new").toLowerCase();
-  var prio = d && d.priority ? String(d.priority) : (SEV2P[String(t.reported_severity || "").toLowerCase()] || "P2");
+  \\* engine._item_view() returns FLAT rows: id/title/service/status/root_cause/priority/... */
+  it = it || {};
+  var status = String(it.status || "new").toLowerCase();
+  var decided = it.root_cause !== null && it.root_cause !== undefined && it.root_cause !== "";
+  var prio = it.priority ? String(it.priority) : (SEV2P[String(it.reported_severity || "").toLowerCase()] || "P2");
   if (PRIOS.indexOf(prio) < 0) prio = "P2";
   return {
-    id: t.id || "?", title: t.title || "", service: t.service || "",
-    status: status, prio: prio, decided: !!d,
-    root: d ? String(d.root_cause || "") : "",
-    deadline: (it && it.sla_deadline_min !== undefined) ? it.sla_deadline_min : null,
-    breached: !!(it && it.sla_breached),
+    id: it.id || "?", title: it.title || "", service: it.service || "",
+    status: status, prio: prio, decided: decided,
+    root: decided ? String(it.root_cause) : "",
+    deadline: (it.sla_deadline_min !== undefined) ? it.sla_deadline_min : null,
+    breached: !!it.sla_breached,
     done: status === "resolved" || status === "escalated"
   };
 }

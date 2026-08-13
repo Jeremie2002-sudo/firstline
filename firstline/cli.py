@@ -22,7 +22,7 @@ import sys
 
 from .agent import TriageAgent
 from .archetypes import ARCHETYPES
-from .backends import choose_backend
+from .backends import BackendError, choose_backend
 from .csvio import load_csv
 from .engine import ShiftEngine
 from .evals import matrix_markdown, run_matrix, score_run
@@ -330,7 +330,12 @@ def main(argv: list[str] | None = None) -> int:
         if isinstance(exc.code, int):
             return exc.code
         return 2
-    return args.func(args)
+    try:
+        return args.func(args)
+    except BackendError as exc:
+        # e.g. an unknown --backend spec or an unreachable server: report it the
+        # same way as any other usage error instead of a raw traceback.
+        return _fail(str(exc))
 
 
 if __name__ == "__main__":
