@@ -1,4 +1,4 @@
-# firstline
+# FirstLine
 
 **An AI first line of support.** An agentic ops-triage system that works a live incident
 queue — classifying root causes, clustering tickets into incidents, judging escalations,
@@ -10,8 +10,12 @@ judgment with real numbers**.
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+**Live demo:** [firstline-oxqj.onrender.com](https://firstline-oxqj.onrender.com) — pick a
+scenario, press Start, and watch the agent work the shift (LLM-backed via Groq; free-tier
+instance, so the first load can take up to a minute to wake).
+
 I ran high-volume operations at Genpact for two years — Buganizer queues, SLA clocks,
-root-cause analysis. firstline is that job, rebuilt as an agent, with the shift itself
+root-cause analysis. FirstLine is that job, rebuilt as an agent, with the shift itself
 turned into a benchmark: the simulator knows the true root cause and priority of every
 ticket it generates, so every run produces a scorecard nobody can argue with.
 
