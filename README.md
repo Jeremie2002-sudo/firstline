@@ -14,8 +14,8 @@ judgment with real numbers**.
 scenario, press Start, and watch the agent work the shift (LLM-backed via Groq; free-tier
 instance, so the first load can take up to a minute to wake).
 
-I ran high-volume operations at Genpact for two years — Buganizer queues, SLA clocks,
-root-cause analysis. FirstLine is that job, rebuilt as an agent, with the shift itself
+I worked in high-volume operations at Genpact for two years — Buganizer queues, SLA
+clocks, root-cause analysis. FirstLine is that job, rebuilt as an agent, with the shift itself
 turned into a benchmark: the simulator knows the true root cause and priority of every
 ticket it generates, so every run produces a scorecard nobody can argue with.
 
