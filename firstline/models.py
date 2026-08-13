@@ -24,7 +24,7 @@ class Priority(str, Enum):
         return int(self.value[1])
 
     @classmethod
-    def parse(cls, value: str) -> "Priority | None":
+    def parse(cls, value: str) -> Priority | None:
         """Lenient parse: 'P1', 'p1', '1', 'priority 1' -> P1; None if hopeless."""
         if not value:
             return None
