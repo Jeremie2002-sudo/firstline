@@ -5,8 +5,8 @@ import re
 from collections import defaultdict
 
 import pytest
-from firstline.archetypes import ARCHETYPES
 
+from firstline.archetypes import ARCHETYPES
 from firstline.models import SHIFT_MINUTES, ShiftScript, Ticket, TicketTruth, to_json
 from firstline.scenarios import SCENARIOS
 from firstline.simulator import generate_shift

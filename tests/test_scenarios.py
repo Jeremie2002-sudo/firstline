@@ -4,8 +4,8 @@ from __future__ import annotations
 from dataclasses import FrozenInstanceError, fields, is_dataclass
 
 import pytest
-from firstline.archetypes import ARCHETYPES
 
+from firstline.archetypes import ARCHETYPES
 from firstline.scenarios import SCENARIOS, Scenario
 
 #: (total_tickets, n_incidents, misleading_severity_prob, arrival) per DESIGN.md.
