@@ -1,0 +1,15 @@
+# Render Blueprint — deploy firstline with one click.
+# Without GROQ_API_KEY the deployed demo runs on the deterministic rules backend;
+# add a free Groq key in the dashboard to make the live agent LLM-powered.
+services:
+  - type: web
+    name: firstline
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn firstline.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: FIRSTLINE_BACKEND
+        value: auto
+      - key: GROQ_API_KEY
+        sync: false
