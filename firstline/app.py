@@ -512,7 +512,7 @@ function asList(x){
   return [];
 }
 function normItem(it){
-  \\* engine._item_view() returns FLAT rows: id/title/service/status/root_cause/priority/... */
+  /* engine._item_view() returns FLAT rows: id/title/service/status/root_cause/priority/... */
   it = it || {};
   var status = String(it.status || "new").toLowerCase();
   var decided = it.root_cause !== null && it.root_cause !== undefined && it.root_cause !== "";

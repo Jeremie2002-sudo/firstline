@@ -1,0 +1,2589 @@
+{
+  "events": [
+    {
+      "seq": 1,
+      "at_min": 0,
+      "kind": "shift_start",
+      "data": {
+        "scenario": "mixed_shift",
+        "seed": 7,
+        "duration_min": 480,
+        "total_tickets": 55
+      }
+    },
+    {
+      "seq": 2,
+      "at_min": 20,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0001",
+        "created_min": 18,
+        "title": "Flapping alert: search-api health check",
+        "body": "Third blip today from the same synthetic on search-api; graphs are flat and there is no error-budget movement. Flapping monitor, not an incident.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 3,
+      "at_min": 20,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0001",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "No error-budget movement and flat graphs indicate a false positive alert.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 498
+      }
+    },
+    {
+      "seq": 4,
+      "at_min": 20,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0001",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 5,
+      "at_min": 45,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0002",
+        "created_min": 42,
+        "title": "Flapping alert: search-api health check",
+        "body": "This check has been flapping all week \u2014 it fires on one missed poll, then shows auto-resolved before anyone opens a laptop. The threshold is likely too tight.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 6,
+      "at_min": 45,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0002",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Threshold configuration likely too tight.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 522
+      }
+    },
+    {
+      "seq": 7,
+      "at_min": 45,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0002",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 8,
+      "at_min": 80,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0003",
+        "created_min": 78,
+        "title": "notifications 500s spiking right after deploy \u2014 need a rollback call",
+        "body": "Users report the order page erroring since release; canary showed a clean run but prod traffic hits the new code path. Looks like a regression, not infra.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 9,
+      "at_min": 80,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0004",
+        "created_min": 80,
+        "title": "notifications 500s spiking right after deploy \u2014 need a rollback call",
+        "body": "Users report the order page erroring since release; canary showed a clean run but prod traffic hits the new code path. Looks like a regression, not infra.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 10,
+      "at_min": 80,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0003",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows a similar issue with search-api, suggesting config typo as root cause.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 198
+      }
+    },
+    {
+      "seq": 11,
+      "at_min": 80,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0003",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 12,
+      "at_min": 80,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0004",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows a flapping alert from search-api, suggesting a config issue.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 200
+      }
+    },
+    {
+      "seq": 13,
+      "at_min": 80,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0004",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 14,
+      "at_min": 80,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-01",
+        "ticket_id": "T-0002",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 15,
+      "at_min": 80,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-01",
+        "ticket_id": "T-0003",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 16,
+      "at_min": 80,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-01",
+        "ticket_id": "T-0004",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 17,
+      "at_min": 80,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-01",
+        "root_cause": "config_typo",
+        "ticket_ids": [
+          "T-0002",
+          "T-0003",
+          "T-0004"
+        ]
+      }
+    },
+    {
+      "seq": 18,
+      "at_min": 80,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-01",
+        "root_cause": "config_typo",
+        "rca": "Incident RCA for INC-01:\n\nOne-line summary: Configuration typo caused simultaneous flapping of search-api health check and notifications service.\n\nTimeline:\n- Minute 42: Ticket T-0002 (search-api) opened with flapping alert\n- Minute 78: Ticket T-0003 (notifications) opened with 500s spike\n- Minute 80: Tickets T-0002 and T-0004 (notifications) both opened with 500s spike\n\nAffected services:\n- search-api\n- notifications\n\nRoot cause: A typo in the configuration caused a misconfigured health check for the search-api service, resulting in flapping alerts. This misconfiguration also affected the notifications service, causing a 500s spike.\n\nSuggested corrective action:\nReview and correct the configuration to ensure accurate health checks are in place for all services, including the search-api service."
+      }
+    },
+    {
+      "seq": 19,
+      "at_min": 85,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0005",
+        "created_min": 85,
+        "title": "notifications 500s spiking right after deploy \u2014 need a rollback call",
+        "body": "notifications: regression confirmed against last known good build. Rollback window open until 14:00, need a decision before the traffic peak.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 20,
+      "at_min": 85,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0005",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "Duplicate of T-0004",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 205
+      }
+    },
+    {
+      "seq": 21,
+      "at_min": 85,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0005",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 22,
+      "at_min": 90,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0006",
+        "created_min": 87,
+        "title": "Locked out of my account",
+        "body": "I typed my password wrong a few times and now I am locked out. The reset link says to try again later. Can someone just unlock me, please?",
+        "service": "auth",
+        "channel": "customer",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 23,
+      "at_min": 90,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0006",
+        "root_cause": "password_reset_noise",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "L1 can resolve via password reset",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 567
+      }
+    },
+    {
+      "seq": 24,
+      "at_min": 90,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0006",
+        "root_cause": "password_reset_noise"
+      }
+    },
+    {
+      "seq": 25,
+      "at_min": 95,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0007",
+        "created_min": 94,
+        "title": "Error rate on notifications climbing since release 2026.08.1",
+        "body": "5xx on notifications jumped from 0.2% to 6% within minutes of the 09:40 deploy. Diff points at the new order handler. Requesting rollback approval from the release captain.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 26,
+      "at_min": 95,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0007",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple recent tickets related to notifications 500s spiking after deploy",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 214
+      }
+    },
+    {
+      "seq": 27,
+      "at_min": 95,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0007",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 28,
+      "at_min": 95,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-02",
+        "ticket_id": "T-0005",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 29,
+      "at_min": 95,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-02",
+        "ticket_id": "T-0007",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 30,
+      "at_min": 95,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-02",
+        "root_cause": "config_typo",
+        "ticket_ids": [
+          "T-0005",
+          "T-0007"
+        ]
+      }
+    },
+    {
+      "seq": 31,
+      "at_min": 95,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-02",
+        "root_cause": "config_typo",
+        "rca": "One-line summary: Notification service experienced intermittent 500 errors and error rates spiked following deployment of version 2026.08.1.\n\nTimeline:\n95 minutes into deployment, all tickets were triggered due to a configuration typo.\n85 minutes prior, T-0005 (notifications) was reported with notifications 500s spiking right after deploy.\n94 minutes prior, T-0007 (notifications) reported an error rate on notifications climbing since release 2026.08.1.\n\nAffected services: Notification service\n\nRoot cause: A configuration typo in the notification service deployment caused intermittent 500 errors and spiked error rates.\n\nSuggested corrective action: Roll back the deployment to a previous version (e.g., 2026.07.2) and investigate the root cause of the typo, ensuring it is corrected before re-deploying the updated version."
+      }
+    },
+    {
+      "seq": 32,
+      "at_min": 100,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0008",
+        "created_min": 98,
+        "title": "Regression on notifications since release went out",
+        "body": "notifications: regression confirmed against last known good build. Rollback window open until 14:00, need a decision before the traffic peak.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 33,
+      "at_min": 100,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0008",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue contains multiple config typo tickets for notifications service.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 218
+      }
+    },
+    {
+      "seq": 34,
+      "at_min": 100,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0008",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 35,
+      "at_min": 105,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0009",
+        "created_min": 102,
+        "title": "Error rate on notifications climbing since release 2026.08.1",
+        "body": "Users report the order page erroring since release; canary showed a clean run but prod traffic hits the new code path. Looks like a regression, not infra.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 36,
+      "at_min": 105,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0009",
+        "root_cause": "config_typo",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Error rate spike matches recent rollbacks",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 222
+      }
+    },
+    {
+      "seq": 37,
+      "at_min": 105,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0009",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 38,
+      "at_min": 105,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-03",
+        "ticket_id": "T-0008",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 39,
+      "at_min": 105,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-03",
+        "ticket_id": "T-0009",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 40,
+      "at_min": 105,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-03",
+        "root_cause": "config_typo",
+        "ticket_ids": [
+          "T-0008",
+          "T-0009"
+        ]
+      }
+    },
+    {
+      "seq": 41,
+      "at_min": 105,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-03",
+        "root_cause": "config_typo",
+        "rca": "One-line summary: Notification service experienced issues due to a configuration typo.\n\nTimeline:\n- Minute 98: Ticket T-0008 reported regression in notification functionality.\n- Minute 102: Ticket T-0009 reported increasing error rates in notifications.\n- Minute 105: All tickets were marked as terminal, indicating the issue was resolved.\n\nAffected services: Notification service.\n\nRoot cause: A configuration typo led to incorrect settings being applied to the notification service.\n\nSuggested corrective action: Review and update all configuration files for the notification service to ensure consistency and accuracy."
+      }
+    },
+    {
+      "seq": 42,
+      "at_min": 110,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0010",
+        "created_min": 108,
+        "title": "Error rate on notifications climbing since release 2026.08.1",
+        "body": "5xx on notifications jumped from 0.2% to 6% within minutes of the 09:40 deploy. Diff points at the new order handler. Requesting rollback approval from the release captain.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 43,
+      "at_min": 110,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0011",
+        "created_min": 108,
+        "title": "Row counts mismatch between reporting and its replica",
+        "body": "The nightly integrity check on reporting flags 1,842 rows with a checksum mismatch against source, and the delta grows every run. Halting downstream loads until we know the blast radius.",
+        "service": "reporting",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 44,
+      "at_min": 110,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0010",
+        "root_cause": "config_typo",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple recent tickets with similar root cause.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 228
+      }
+    },
+    {
+      "seq": 45,
+      "at_min": 110,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0010",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 46,
+      "at_min": 110,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0011",
+        "root_cause": "data_corruption",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Integrity check indicates data corruption",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 168
+      }
+    },
+    {
+      "seq": 47,
+      "at_min": 110,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0011",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 48,
+      "at_min": 120,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0012",
+        "created_min": 118,
+        "title": "notifications 500s spiking right after deploy \u2014 need a rollback call",
+        "body": "notifications: regression confirmed against last known good build. Rollback window open until 14:00, need a decision before the traffic peak.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 49,
+      "at_min": 120,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0012",
+        "root_cause": "config_typo",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Multiple recent tickets with similar root cause",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 238
+      }
+    },
+    {
+      "seq": 50,
+      "at_min": 120,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0012",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 51,
+      "at_min": 120,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-04",
+        "ticket_id": "T-0010",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 52,
+      "at_min": 120,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-04",
+        "ticket_id": "T-0012",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 53,
+      "at_min": 120,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-04",
+        "root_cause": "config_typo",
+        "ticket_ids": [
+          "T-0010",
+          "T-0012"
+        ]
+      }
+    },
+    {
+      "seq": 54,
+      "at_min": 120,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-04",
+        "root_cause": "config_typo",
+        "rca": "One-line summary: Notification service experienced intermittent 500 errors and error rates climbed due to a configuration typo.\n\nTimeline:\n- Minute 108: Error rate on notifications started climbing.\n- Minute 118: Notifications 500s spiked, prompting a rollback request.\n- Minute 120: Incident opened and tickets created for investigation.\n\nAffected services: Notification service.\n\nRoot cause: A configuration typo was discovered in the notification service's deployment, causing intermittent 500 errors and error rates to climb.\n\nSuggested corrective action: Review and correct the configuration typo immediately, apply the corrected configuration, and verify the notification service is functioning as expected."
+      }
+    },
+    {
+      "seq": 55,
+      "at_min": 135,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0013",
+        "created_min": 134,
+        "title": "Unauthorized admin access attempt on auth",
+        "body": "SIEM flagged 400+ suspicious login attempts on auth from a single ASN, then one successful unauthorized session using a service account that should be dormant.",
+        "service": "auth",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 56,
+      "at_min": 135,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0013",
+        "root_cause": "security_breach",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.9,
+        "rationale": "Unauthorized admin access attempt detected",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 194
+      }
+    },
+    {
+      "seq": 57,
+      "at_min": 135,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0013",
+        "root_cause": "security_breach"
+      }
+    },
+    {
+      "seq": 58,
+      "at_min": 150,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0014",
+        "created_min": 148,
+        "title": "ENOSPC: no space left on device on search-api worker",
+        "body": "Storage on the search-api box is at 99%; journals can't flush and the writer thread errors every few seconds. Needs a cleanup pass or a bigger disk today.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 59,
+      "at_min": 150,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0014",
+        "root_cause": "data_corruption",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Storage issue indicates potential data integrity problem",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 388
+      }
+    },
+    {
+      "seq": 60,
+      "at_min": 150,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0014",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 61,
+      "at_min": 180,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0015",
+        "created_min": 176,
+        "title": "Suspicious login pattern against warehouse-sync accounts",
+        "body": "Egress from the warehouse-sync admin host is 20x baseline to an unknown IP after an unauthorized token grant. Treating it as a potential breach until proven otherwise.",
+        "service": "warehouse-sync",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 62,
+      "at_min": 180,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0016",
+        "created_min": 176,
+        "title": "Queue depth alarm for notifications",
+        "body": "Kafka consumer lag on the notifications topic passed 900k and climbs 40k/min; the consumers are healthy but slow after the payload change. Backlog clears in ~6h at the current drain rate.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 63,
+      "at_min": 180,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0015",
+        "root_cause": "security_breach",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.9,
+        "rationale": "Potential unauthorized access to warehouse-sync accounts",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 236
+      }
+    },
+    {
+      "seq": 64,
+      "at_min": 180,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0015",
+        "root_cause": "security_breach"
+      }
+    },
+    {
+      "seq": 65,
+      "at_min": 180,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0016",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Row counts mismatch between reporting and its replica indicates data integrity issue",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 416
+      }
+    },
+    {
+      "seq": 66,
+      "at_min": 180,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0016",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 67,
+      "at_min": 190,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0017",
+        "created_min": 187,
+        "title": "Memory creep on mobile-app \u2014 heap never comes back down",
+        "body": "Memory on mobile-app grows ~80MB/h until the kernel OOM-killer takes it; the pod comes back, climbs, and dies again. Classic leak in the new image-resize worker.",
+        "service": "mobile-app",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 68,
+      "at_min": 190,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0017",
+        "root_cause": "memory_leak",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Memory leak in mobile-app pod is causing OOM-killer to take action",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 427
+      }
+    },
+    {
+      "seq": 69,
+      "at_min": 190,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0017",
+        "root_cause": "memory_leak"
+      }
+    },
+    {
+      "seq": 70,
+      "at_min": 195,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0018",
+        "created_min": 195,
+        "title": "Can't reset my password after too many tries",
+        "body": "I typed my password wrong a few times and now I am locked out. The reset link says to try again later. Can someone just unlock me, please?",
+        "service": "auth",
+        "channel": "customer",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 71,
+      "at_min": 195,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0018",
+        "root_cause": "password_reset_noise",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.5,
+        "rationale": "Locked out of account due to excessive password reset attempts",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 675
+      }
+    },
+    {
+      "seq": 72,
+      "at_min": 195,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0018",
+        "root_cause": "password_reset_noise"
+      }
+    },
+    {
+      "seq": 73,
+      "at_min": 200,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0019",
+        "created_min": 196,
+        "title": "Suspicious login pattern against payments accounts",
+        "body": "The honeytoken for the payments vault tripped at 02:41. Unauthorized read of a canary credential \u2014 that is a breach indicator, not noise. Paging secops.",
+        "service": "payments",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 74,
+      "at_min": 200,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0020",
+        "created_min": 200,
+        "title": "Can't reset my password after too many tries",
+        "body": "Requested a password reset twice and there is nothing in my inbox or spam folder. I need to get in before my shift starts at four.",
+        "service": "auth",
+        "channel": "customer",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 75,
+      "at_min": 200,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0019",
+        "root_cause": "security_breach",
+        "priority": "P0",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 1.0,
+        "rationale": "Unauthorized read of a canary credential \u2013 that is a breach indicator.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 256
+      }
+    },
+    {
+      "seq": 76,
+      "at_min": 200,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0019",
+        "root_cause": "security_breach"
+      }
+    },
+    {
+      "seq": 77,
+      "at_min": 200,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0020",
+        "root_cause": "password_reset_noise",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.5,
+        "rationale": "Security breach detected",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 680
+      }
+    },
+    {
+      "seq": 78,
+      "at_min": 200,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0020",
+        "root_cause": "password_reset_noise"
+      }
+    },
+    {
+      "seq": 79,
+      "at_min": 205,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0021",
+        "created_min": 201,
+        "title": "DNS lookups failing for notifications",
+        "body": "DNS SRV records for notifications dropped out of the internal zone after the zone push; dependent services log NXDOMAIN and give up without retrying.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 80,
+      "at_min": 205,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0022",
+        "created_min": 201,
+        "title": "notifications unreachable \u2014 name does not resolve",
+        "body": "Can't reach the site at all from two different networks, my phone says the address is unreachable. My colleague can't resolve it either, so it isn't just me.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 81,
+      "at_min": 205,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0023",
+        "created_min": 202,
+        "title": "Site unreachable for me since noon",
+        "body": "Resolver fleet returning NXDOMAIN for notifications internal names since 12:04; negative entries are now pinned and cross-zone calls fail fast everywhere.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 82,
+      "at_min": 205,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0021",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "DNS SRV records dropped out of internal zone after zone push",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 261
+      }
+    },
+    {
+      "seq": 83,
+      "at_min": 205,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0021",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 84,
+      "at_min": 205,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0022",
+        "root_cause": "unknown",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.0,
+        "rationale": "No clear root cause from provided information.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 261
+      }
+    },
+    {
+      "seq": 85,
+      "at_min": 205,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0022",
+        "root_cause": "unknown"
+      }
+    },
+    {
+      "seq": 86,
+      "at_min": 205,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0023",
+        "root_cause": "data_corruption",
+        "priority": "P1",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Resolver fleet returning NXDOMAIN for notifications internal names since 12:04",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 262
+      }
+    },
+    {
+      "seq": 87,
+      "at_min": 205,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0023",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 88,
+      "at_min": 210,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0024",
+        "created_min": 206,
+        "title": "notifications unreachable \u2014 name does not resolve",
+        "body": "Resolver fleet returning NXDOMAIN for notifications internal names since 12:04; negative entries are now pinned and cross-zone calls fail fast everywhere.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 89,
+      "at_min": 210,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0024",
+        "root_cause": "data_corruption",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "DNS lookups failing for notifications",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 266
+      }
+    },
+    {
+      "seq": 90,
+      "at_min": 210,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0024",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 91,
+      "at_min": 215,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0025",
+        "created_min": 213,
+        "title": "reporting host low on storage \u2014 writes failing",
+        "body": "Disk alarm from node-exporter: /var on the reporting primary is 98% full, forecast to hit 100% in three hours. Log rotation looks stuck; old archives never shipped to cold storage.",
+        "service": "reporting",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 92,
+      "at_min": 215,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0025",
+        "root_cause": "disk_full",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Disk alarm from node-exporter indicates low storage on reporting primary",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 453
+      }
+    },
+    {
+      "seq": 93,
+      "at_min": 215,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0025",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 94,
+      "at_min": 220,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0026",
+        "created_min": 218,
+        "title": "ENOSPC: no space left on device on search-api worker",
+        "body": "Disk alarm from node-exporter: /var on the search-api primary is 98% full, forecast to hit 100% in three hours. Log rotation looks stuck; old archives never shipped to cold storage.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 95,
+      "at_min": 220,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0027",
+        "created_min": 219,
+        "title": "DNS lookups failing for notifications",
+        "body": "Resolver fleet returning NXDOMAIN for notifications internal names since 12:04; negative entries are now pinned and cross-zone calls fail fast everywhere.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 96,
+      "at_min": 220,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0026",
+        "root_cause": "disk_full",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Disk space issue on search-api worker",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 458
+      }
+    },
+    {
+      "seq": 97,
+      "at_min": 220,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0026",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 98,
+      "at_min": 220,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0027",
+        "root_cause": "cache_stampede",
+        "priority": "P1",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple notifications tickets with similar root cause",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 279
+      }
+    },
+    {
+      "seq": 99,
+      "at_min": 220,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0027",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 100,
+      "at_min": 225,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0028",
+        "created_min": 222,
+        "title": "Consumer lag on the notifications main queue growing",
+        "body": "The nightly batch flooded the queue faster than notifications workers can drain it; downstream numbers are stale until the backlog burns down.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 101,
+      "at_min": 225,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0028",
+        "root_cause": "queue_backlog",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Consumer lag on the notifications main queue growing",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 462
+      }
+    },
+    {
+      "seq": 102,
+      "at_min": 225,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0028",
+        "root_cause": "queue_backlog"
+      }
+    },
+    {
+      "seq": 103,
+      "at_min": 230,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0029",
+        "created_min": 227,
+        "title": "Locked out of my account",
+        "body": "Requested a password reset twice and there is nothing in my inbox or spam folder. I need to get in before my shift starts at four.",
+        "service": "auth",
+        "channel": "customer",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 104,
+      "at_min": 230,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0030",
+        "created_min": 227,
+        "title": "Single-poll blip on the notifications probe",
+        "body": "This check has been flapping all week \u2014 it fires on one missed poll, then shows auto-resolved before anyone opens a laptop. The threshold is likely too tight.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 105,
+      "at_min": 230,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0029",
+        "root_cause": "password_reset_noise",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Multiple escalated auth tickets indicate a larger issue with password reset functionality.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 707
+      }
+    },
+    {
+      "seq": 106,
+      "at_min": 230,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0029",
+        "root_cause": "password_reset_noise"
+      }
+    },
+    {
+      "seq": 107,
+      "at_min": 230,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0030",
+        "root_cause": "cache_stampede",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple related tickets",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 707
+      }
+    },
+    {
+      "seq": 108,
+      "at_min": 230,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0030",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 109,
+      "at_min": 235,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0031",
+        "created_min": 235,
+        "title": "Wrong environment variable value on reporting prod",
+        "body": "The FEATURE_RETRY_MAX environment variable on reporting was set to '0' instead of '10' in the prod overlay; the YAML change went out with the 22:00 config push.",
+        "service": "reporting",
+        "channel": "internal",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 110,
+      "at_min": 235,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0031",
+        "root_cause": "config_typo",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "Simple config change fixable at L1",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 355
+      }
+    },
+    {
+      "seq": 111,
+      "at_min": 235,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0031",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 112,
+      "at_min": 240,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0032",
+        "created_min": 238,
+        "title": "[auto-resolved] warehouse-sync latency alert",
+        "body": "This check has been flapping all week \u2014 it fires on one missed poll, then shows auto-resolved before anyone opens a laptop. The threshold is likely too tight.",
+        "service": "warehouse-sync",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 113,
+      "at_min": 240,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0033",
+        "created_min": 239,
+        "title": "Wrong environment variable value on checkout-api prod",
+        "body": "The FEATURE_RETRY_MAX environment variable on checkout-api was set to '0' instead of '10' in the prod overlay; the YAML change went out with the 22:00 config push.",
+        "service": "checkout-api",
+        "channel": "internal",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 114,
+      "at_min": 240,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0032",
+        "root_cause": "cache_stampede",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple notifications tickets escalated due to cache stampede",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 718
+      }
+    },
+    {
+      "seq": 115,
+      "at_min": 240,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0032",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 116,
+      "at_min": 240,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0033",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Environment variable change was made in 22:00 config push.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 359
+      }
+    },
+    {
+      "seq": 117,
+      "at_min": 240,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0033",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 118,
+      "at_min": 240,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-05",
+        "ticket_id": "T-0031",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 119,
+      "at_min": 240,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-05",
+        "ticket_id": "T-0033",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 120,
+      "at_min": 240,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-05",
+        "root_cause": "config_typo",
+        "ticket_ids": [
+          "T-0031",
+          "T-0033"
+        ]
+      }
+    },
+    {
+      "seq": 121,
+      "at_min": 240,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-05",
+        "root_cause": "config_typo",
+        "rca": "Incident RCA for INC-05:\n\nSummary: Incorrect environment variables caused issues with reporting and checkout API services.\n\nTimeline:\n- Minute 235: T-0031 reported wrong environment variable value on reporting prod\n- Minute 239: T-0033 reported wrong environment variable value on checkout-api prod\n- Minute 240: All tickets were terminal\n\nAffected Services:\n- Reporting service\n- Checkout API service\n\nRoot Cause: A typo in the configuration of an environment variable led to incorrect values being used by both the reporting and checkout API services.\n\nSuggested Corrective Action:\nReview and update all environment variables to ensure correct values are used, and implement automated testing to detect any future typos or misconfigurations."
+      }
+    },
+    {
+      "seq": 122,
+      "at_min": 245,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0034",
+        "created_min": 243,
+        "title": "search-api getting HTTP 429 from the vendor API",
+        "body": "Deliveries from search-api stalling: every third call returns 429 and the client treats it as fatal instead of honoring Retry-After, so we stay throttled.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 123,
+      "at_min": 245,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0035",
+        "created_min": 244,
+        "title": "search-api stuck in a restart loop after OOM",
+        "body": "Memory on search-api grows ~80MB/h until the kernel OOM-killer takes it; the pod comes back, climbs, and dies again. Classic leak in the new image-resize worker.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 124,
+      "at_min": 245,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0036",
+        "created_min": 245,
+        "title": "Memory creep on search-api \u2014 heap never comes back down",
+        "body": "search-api worker leaking memory \u2014 old gen at 96% after six hours up, full GCs back to back. It will OOM before end of shift without a bounce.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 125,
+      "at_min": 245,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0034",
+        "root_cause": "cache_stampede",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple cache-related issues",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 483
+      }
+    },
+    {
+      "seq": 126,
+      "at_min": 245,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0034",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 127,
+      "at_min": 245,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0035",
+        "root_cause": "memory_leak",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "OOM-killer triggered due to growing memory consumption",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 484
+      }
+    },
+    {
+      "seq": 128,
+      "at_min": 245,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0035",
+        "root_cause": "memory_leak"
+      }
+    },
+    {
+      "seq": 129,
+      "at_min": 245,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0036",
+        "root_cause": "memory_leak",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "OOM risk due to worker memory leak",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 485
+      }
+    },
+    {
+      "seq": 130,
+      "at_min": 245,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0036",
+        "root_cause": "memory_leak"
+      }
+    },
+    {
+      "seq": 131,
+      "at_min": 245,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-06",
+        "ticket_id": "T-0030",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 132,
+      "at_min": 245,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-06",
+        "ticket_id": "T-0034",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 133,
+      "at_min": 245,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-06",
+        "root_cause": "cache_stampede",
+        "ticket_ids": [
+          "T-0030",
+          "T-0034"
+        ]
+      }
+    },
+    {
+      "seq": 134,
+      "at_min": 245,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-06",
+        "root_cause": "cache_stampede",
+        "rca": "Incident RCA for INC-06:\n\nSummary: Cache stampede caused a cascade of errors in multiple services.\n\nTimeline:\n- Minute 227: T-0030 reported single-poll blip on notifications probe\n- Minute 243: T-0034 reported search-api getting HTTP 429 from vendor API\n- Minute 245: All tickets marked as terminal\n\nAffected Services:\n- Notifications\n- Search API\n\nRoot Cause:\nThe root cause was a cache stampede, where the cache system became overwhelmed and triggered a cascade of errors in multiple services.\n\nSuggested Corrective Action:\nImplement rate limiting on the cache system to prevent future stampedes, and perform a full cache flush to remove any remaining stale data."
+      }
+    },
+    {
+      "seq": 135,
+      "at_min": 255,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0037",
+        "created_min": 251,
+        "title": "ENOSPC: no space left on device on search-api worker",
+        "body": "Batch export on search-api dying with 'no space left on device'. Temp files from Friday's run were never cleaned up; 40GB of scratch sitting on a 50GB disk.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 136,
+      "at_min": 255,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0037",
+        "root_cause": "cache_stampede",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple cache-related issues on search-api service.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 491
+      }
+    },
+    {
+      "seq": 137,
+      "at_min": 255,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0037",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 138,
+      "at_min": 260,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0038",
+        "created_min": 256,
+        "title": "Integrity check failing on the payments ledger",
+        "body": "A writer bug may have corrupted payments partitions written between 01:00 and 03:00; the integrity check on the affected range fails. Do NOT re-run the merge.",
+        "service": "payments",
+        "channel": "monitoring",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 139,
+      "at_min": 260,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0038",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.9,
+        "rationale": "Integrity check failure indicates data corruption",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 316
+      }
+    },
+    {
+      "seq": 140,
+      "at_min": 260,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0038",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 141,
+      "at_min": 275,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0039",
+        "created_min": 272,
+        "title": "ENOSPC: no space left on device on search-api worker",
+        "body": "Batch export on search-api dying with 'no space left on device'. Temp files from Friday's run were never cleaned up; 40GB of scratch sitting on a 50GB disk.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 142,
+      "at_min": 275,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0039",
+        "root_cause": "disk_full",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "40GB of scratch sitting on a 50GB disk is not enough to handle batch export on search-api",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 512
+      }
+    },
+    {
+      "seq": 143,
+      "at_min": 275,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0039",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 144,
+      "at_min": 285,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0040",
+        "created_min": 284,
+        "title": "search-api throttled by upstream provider",
+        "body": "Outbound calls from search-api hitting 429 Too Many Requests; the vendor dashboard shows us at 120% of the contracted rate limit. Retries are amplifying it.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 145,
+      "at_min": 285,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0041",
+        "created_min": 285,
+        "title": "mobile-app pods OOMKilled twice in the last hour",
+        "body": "mobile-app worker leaking memory \u2014 old gen at 96% after six hours up, full GCs back to back. It will OOM before end of shift without a bounce.",
+        "service": "mobile-app",
+        "channel": "internal",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 146,
+      "at_min": 285,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0040",
+        "root_cause": "queue_backlog",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Related to consumer lag on notifications main queue growing",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 524
+      }
+    },
+    {
+      "seq": 147,
+      "at_min": 285,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0040",
+        "root_cause": "queue_backlog"
+      }
+    },
+    {
+      "seq": 148,
+      "at_min": 285,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0041",
+        "root_cause": "memory_leak",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "OOMKilled twice in the last hour due to memory leak",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 525
+      }
+    },
+    {
+      "seq": 149,
+      "at_min": 285,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0041",
+        "root_cause": "memory_leak"
+      }
+    },
+    {
+      "seq": 150,
+      "at_min": 295,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0042",
+        "created_min": 291,
+        "title": "search-api throttled by upstream provider",
+        "body": "Deliveries from search-api stalling: every third call returns 429 and the client treats it as fatal instead of honoring Retry-After, so we stay throttled.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 151,
+      "at_min": 295,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0043",
+        "created_min": 295,
+        "title": "search-api cache hit rate cratered \u2014 origin overwhelmed",
+        "body": "p99 latency spike on search-api: cache TTLs all landed on the same second after the flush, so recompute storms every five minutes until we jitter them.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 152,
+      "at_min": 295,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0042",
+        "root_cause": "queue_backlog",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "search-api stuck due to upstream provider throttling",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 531
+      }
+    },
+    {
+      "seq": 153,
+      "at_min": 295,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0042",
+        "root_cause": "queue_backlog"
+      }
+    },
+    {
+      "seq": 154,
+      "at_min": 295,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0043",
+        "root_cause": "cache_stampede",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple recent cache-stamped tickets",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 415
+      }
+    },
+    {
+      "seq": 155,
+      "at_min": 295,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0043",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 156,
+      "at_min": 295,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-07",
+        "ticket_id": "T-0037",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 157,
+      "at_min": 295,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-07",
+        "ticket_id": "T-0043",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 158,
+      "at_min": 295,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-07",
+        "root_cause": "cache_stampede",
+        "ticket_ids": [
+          "T-0037",
+          "T-0043"
+        ]
+      }
+    },
+    {
+      "seq": 159,
+      "at_min": 295,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-07",
+        "root_cause": "cache_stampede",
+        "rca": "Incident RCA for INC-07:\n\nSummary: Cache stampede caused by excessive cache hits led to a denial of service.\n\nTimeline:\n295: Search-api ticket T-0043 reported search-api cache hit rate had cratered, indicating an origin overwhelmed.\n295 (immediately): All tickets were marked as terminal due to the overwhelming nature of the issue.\n\nAffected Services:\nSearch-api\n\nRoot Cause:\nThe root cause was a cache stampede caused by excessive cache hits on the search-api service. The high cache hit rate overwhelmed the origin, leading to a denial of service.\n\nSuggested Corrective Action:\nImplement a more robust cache eviction policy with a higher threshold for cache size before triggering a cache stampede, and increase the worker's disk space allocation to prevent future ENOSPC errors."
+      }
+    },
+    {
+      "seq": 160,
+      "at_min": 300,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0044",
+        "created_min": 300,
+        "title": "Wrong environment variable value on notifications prod",
+        "body": "Boot log on notifications shows it read an empty environment variable and fell back to defaults; the config map rename missed one reference.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 161,
+      "at_min": 300,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0044",
+        "root_cause": "config_typo",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Similar issue to T-0033",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 420
+      }
+    },
+    {
+      "seq": 162,
+      "at_min": 300,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0044",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 163,
+      "at_min": 305,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0045",
+        "created_min": 301,
+        "title": "Suspicious login pattern against payments accounts",
+        "body": "Egress from the payments admin host is 20x baseline to an unknown IP after an unauthorized token grant. Treating it as a potential breach until proven otherwise.",
+        "service": "payments",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 164,
+      "at_min": 305,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0045",
+        "root_cause": "security_breach",
+        "priority": "P0",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 1.0,
+        "rationale": "Potential breach detected in payments admin host",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 361
+      }
+    },
+    {
+      "seq": 165,
+      "at_min": 305,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0045",
+        "root_cause": "security_breach"
+      }
+    },
+    {
+      "seq": 166,
+      "at_min": 315,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0046",
+        "created_min": 311,
+        "title": "Disk usage on warehouse-sync at 97% and climbing",
+        "body": "Disk alarm from node-exporter: /var on the warehouse-sync primary is 98% full, forecast to hit 100% in three hours. Log rotation looks stuck; old archives never shipped to cold storage.",
+        "service": "warehouse-sync",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 167,
+      "at_min": 315,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0046",
+        "root_cause": "disk_full",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Disk usage on warehouse-sync at 97% and climbing",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 551
+      }
+    },
+    {
+      "seq": 168,
+      "at_min": 315,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0046",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 169,
+      "at_min": 335,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0047",
+        "created_min": 331,
+        "title": "search-api cache hit rate cratered \u2014 origin overwhelmed",
+        "body": "p99 latency spike on search-api: cache TTLs all landed on the same second after the flush, so recompute storms every five minutes until we jitter them.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 170,
+      "at_min": 335,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0047",
+        "root_cause": "queue_backlog",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "search-api throttled by upstream provider",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 451
+      }
+    },
+    {
+      "seq": 171,
+      "at_min": 335,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0047",
+        "root_cause": "queue_backlog"
+      }
+    },
+    {
+      "seq": 172,
+      "at_min": 350,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0048",
+        "created_min": 347,
+        "title": "search-api cache hit rate cratered \u2014 origin overwhelmed",
+        "body": "Hot keys on search-api regenerating simultaneously \u2014 classic thundering herd. Cache hit ratio fell from 92% to 11% and DB CPU is pinned.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 173,
+      "at_min": 350,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0048",
+        "root_cause": "cache_stampede",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple search-api tickets with similar symptoms",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 467
+      }
+    },
+    {
+      "seq": 174,
+      "at_min": 350,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0048",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 175,
+      "at_min": 360,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0049",
+        "created_min": 357,
+        "title": "Corrupted records detected in the payments export",
+        "body": "The nightly integrity check on payments flags 1,842 rows with a checksum mismatch against source, and the delta grows every run. Halting downstream loads until we know the blast radius.",
+        "service": "payments",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 176,
+      "at_min": 360,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0049",
+        "root_cause": "data_corruption",
+        "priority": "P1",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.9,
+        "rationale": "Integrity check failing on the payments ledger indicates a potential data integrity issue.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 417
+      }
+    },
+    {
+      "seq": 177,
+      "at_min": 360,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0049",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 178,
+      "at_min": 380,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0050",
+        "created_min": 377,
+        "title": "Latency spike on search-api after cache flush",
+        "body": "p99 latency spike on search-api: cache TTLs all landed on the same second after the flush, so recompute storms every five minutes until we jitter them.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 179,
+      "at_min": 380,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0050",
+        "root_cause": "cache_stampede",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple search-api tickets related to cache stampede and hit rate cratering.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 497
+      }
+    },
+    {
+      "seq": 180,
+      "at_min": 380,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0050",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 181,
+      "at_min": 405,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0051",
+        "created_min": 403,
+        "title": "notifications pods OOMKilled twice in the last hour",
+        "body": "Grafana shows the notifications heap sawtooth turning into a ramp since Monday; two OOM kills overnight and the container is now in a restart loop.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 182,
+      "at_min": 405,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0052",
+        "created_min": 403,
+        "title": "notifications misconfigured after last night's change window",
+        "body": "The FEATURE_RETRY_MAX environment variable on notifications was set to '0' instead of '10' in the prod overlay; the YAML change went out with the 22:00 config push.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 183,
+      "at_min": 405,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0051",
+        "root_cause": "unknown",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.0,
+        "rationale": "",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 643
+      }
+    },
+    {
+      "seq": 184,
+      "at_min": 405,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0051",
+        "root_cause": "unknown"
+      }
+    },
+    {
+      "seq": 185,
+      "at_min": 405,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0052",
+        "root_cause": "config_typo",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "Environment variable value was reset to default during config push.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 523
+      }
+    },
+    {
+      "seq": 186,
+      "at_min": 405,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0052",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 187,
+      "at_min": 405,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-08",
+        "ticket_id": "T-0044",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 188,
+      "at_min": 405,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-08",
+        "ticket_id": "T-0052",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 189,
+      "at_min": 405,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-08",
+        "root_cause": "config_typo",
+        "ticket_ids": [
+          "T-0044",
+          "T-0052"
+        ]
+      }
+    },
+    {
+      "seq": 190,
+      "at_min": 405,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-08",
+        "root_cause": "config_typo",
+        "rca": "One-line summary: Notification service failed due to incorrect configuration.\n\nTimeline:\n- Minute 300: Ticket T-0044 reported wrong environment variable value in notifications prod.\n- Minute 403: Ticket T-0052 reported notifications misconfigured, shortly after the last change window.\n- Minute 405: All tickets were marked as terminal.\n\nAffected services: Notifications service.\n\nRoot cause: A typo in the configuration caused incorrect values to be used for the notifications service.\n\nSuggested corrective action: Review and update all environment variables used by the notifications service to ensure accuracy, and verify that changes are properly tested before deployment."
+      }
+    },
+    {
+      "seq": 191,
+      "at_min": 430,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0053",
+        "created_min": 426,
+        "title": "warehouse-sync misconfigured after last night's change window",
+        "body": "Boot log on warehouse-sync shows it read an empty environment variable and fell back to defaults; the config map rename missed one reference.",
+        "service": "warehouse-sync",
+        "channel": "internal",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 192,
+      "at_min": 430,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0053",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "Config map rename missed one reference.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 546
+      }
+    },
+    {
+      "seq": 193,
+      "at_min": 430,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0053",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 194,
+      "at_min": 460,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0054",
+        "created_min": 459,
+        "title": "Wrong environment variable value on checkout-api prod",
+        "body": "Boot log on checkout-api shows it read an empty environment variable and fell back to defaults; the config map rename missed one reference.",
+        "service": "checkout-api",
+        "channel": "internal",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 195,
+      "at_min": 460,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0054",
+        "root_cause": "config_typo",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Config map rename missed one reference.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 579
+      }
+    },
+    {
+      "seq": 196,
+      "at_min": 460,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0054",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 197,
+      "at_min": 460,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-09",
+        "ticket_id": "T-0053",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 198,
+      "at_min": 460,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-09",
+        "ticket_id": "T-0054",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 199,
+      "at_min": 460,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-09",
+        "root_cause": "config_typo",
+        "ticket_ids": [
+          "T-0053",
+          "T-0054"
+        ]
+      }
+    },
+    {
+      "seq": 200,
+      "at_min": 460,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-09",
+        "root_cause": "config_typo",
+        "rca": "Incident RCA for INC-09:\n\nSummary: Config typo caused concurrent misconfigurations in warehouse-sync and checkout-api services.\n\nTimeline:\n- Minute 426: T-0053 reported warehouse-sync misconfiguration\n- Minute 459: T-0054 reported wrong environment variable value on checkout-api prod\n- Minute 460: Incident opened\n\nAffected Services:\n- Warehouse Sync\n- Checkout API (Production)\n\nRoot Cause:\nA typo in the configuration caused both warehouse-sync and checkout-api services to be misconfigured, leading to incorrect behavior.\n\nSuggested Corrective Action:\nReview and correct all recent configuration changes made during last night's change window to ensure consistency across services."
+      }
+    },
+    {
+      "seq": 201,
+      "at_min": 470,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0055",
+        "created_min": 468,
+        "title": "ENOSPC: no space left on device on reporting worker",
+        "body": "Batch export on reporting dying with 'no space left on device'. Temp files from Friday's run were never cleaned up; 40GB of scratch sitting on a 50GB disk.",
+        "service": "reporting",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 202,
+      "at_min": 470,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0055",
+        "root_cause": "disk_full",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Disk usage on reporting worker is 100% and growing rapidly.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 708
+      }
+    },
+    {
+      "seq": 203,
+      "at_min": 470,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0055",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 204,
+      "at_min": 480,
+      "kind": "shift_end",
+      "data": {
+        "tickets": 55,
+        "new": 0,
+        "triaged": 0,
+        "resolved": 22,
+        "escalated": 33,
+        "sla_breached": 0,
+        "incidents": 9,
+        "incidents_resolved": 9
+      }
+    }
+  ],
+  "scorecard": {
+    "scenario": "mixed_shift",
+    "backend": "ollama:llama3.2",
+    "seed": 7,
+    "tickets": 55,
+    "triage_accuracy": 0.5636363636363636,
+    "priority_exact": 0.3090909090909091,
+    "priority_within_one": 0.7090909090909091,
+    "missed_p0": 0,
+    "escalation_precision": 0.21212121212121213,
+    "escalation_recall": 1.0,
+    "cluster_accuracy": 0.3333333333333333,
+    "sla_breach_rate": 0.0,
+    "resolved_rate": 0.4,
+    "score": 69.27272727272727
+  }
+}

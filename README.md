@@ -60,14 +60,43 @@ Seed 7, one full simulated shift per cell. `rules` is the in-distribution baseli
 knows the archetype taxonomy the simulator draws from, so treat it as the ceiling;
 `ollama:llama3.2` (3B, local) is the generalization test the harness exists to measure.
 
-<!-- RESULTS_TABLE -->
+| scenario | backend | tickets | triage_acc | prio_w1 | missed_p0 | esc_prec | esc_recall | cluster_acc | resolved | score |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| calm_tuesday | rules | 27 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 1.000 | 1.000 | **100.0** |
+| surge | rules | 70 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 1.000 | 0.814 | **100.0** |
+| cascade | rules | 45 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 1.000 | 0.800 | **100.0** |
+| fog | rules | 35 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 1.000 | 0.714 | **100.0** |
+| mixed_shift | rules | 55 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 1.000 | 0.873 | **100.0** |
+| calm_tuesday | ollama:llama3.2 | 27 | 0.556 | 0.926 | 0 | 0.000 | 1.000 | 1.000 | 0.296 | **70.2** |
+| fog | ollama:llama3.2 | 35 | 0.857 | 0.714 | 0 | 0.529 | 0.900 | 1.000 | 0.514 | **81.4** |
+| mixed_shift | ollama:llama3.2 | 55 | 0.564 | 0.709 | 0 | 0.212 | 1.000 | 0.333 | 0.400 | **69.3** |
 
 Reading the scorecard: `triage_acc` = root-cause correctness against hidden ground truth;
 `missed_p0` = true-P0 tickets that got neither resolved nor escalated inside their SLA —
 the number an ops floor actually gets fired over; `esc_prec/recall` = did it escalate
 what needed humans (security breaches, data corruption) without crying wolf.
 
-<!-- FINDINGS -->
+### What the harness actually caught (seed 7, one shift per cell)
+
+- **Zero missed P0s, at a price.** llama3.2 never dropped a critical ticket — but it got
+  there by escalating reflexively. On `mixed_shift` its escalation recall is a perfect
+  1.000 with a precision of **0.212**: 100% of the incidents that needed humans reached
+  humans, alongside roughly four needless escalations for every warranted one. On a real
+  floor that's an L2 team drowning in false alarms. Safety achieved through cowardice is
+  a failure mode a demo never shows you and a scorecard makes undeniable.
+- **It under-commits.** The 3B model marked only 30–51% of tickets resolvable versus the
+  rule baseline's 71–100%, leaving most of the queue parked in `triaged` limbo. SLA
+  breaches stayed at zero only because the scenarios' clocks are generous.
+- **Misleading severity labels barely hurt it.** Its best run was `fog` (0.857 triage
+  accuracy), the scenario where reported severities lie half the time — evidence it reads
+  the symptom text rather than trusting the sev label. Its cluster grouping collapsed on
+  `mixed_shift` (0.333), though: cross-service cascades got fragmented root causes.
+- **The JSON contract held.** 117 LLM calls, 117 parseable strict-JSON decisions, zero
+  `rules-fallback` events. A 3B model follows a tight schema reliably; its *judgment*,
+  not its formatting, is what needs the harness.
+- The `rules` backend scores a flat 100 because it is graded on its home turf — it knows
+  the archetype taxonomy the simulator generates from. It exists as a determinism anchor
+  and an honest ceiling, not a triumph.
 
 ## How it works
 

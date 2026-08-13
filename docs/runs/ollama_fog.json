@@ -1,0 +1,1669 @@
+{
+  "events": [
+    {
+      "seq": 1,
+      "at_min": 0,
+      "kind": "shift_start",
+      "data": {
+        "scenario": "fog",
+        "seed": 7,
+        "duration_min": 480,
+        "total_tickets": 35
+      }
+    },
+    {
+      "seq": 2,
+      "at_min": 55,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0001",
+        "created_min": 51,
+        "title": "ENOSPC: no space left on device on search-api worker",
+        "body": "Disk alarm from node-exporter: /var on the search-api primary is 98% full, forecast to hit 100% in three hours. Log rotation looks stuck; old archives never shipped to cold storage.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 3,
+      "at_min": 55,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0001",
+        "root_cause": "disk_full",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "Disk space issue on search-api worker",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 291
+      }
+    },
+    {
+      "seq": 4,
+      "at_min": 55,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0001",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 5,
+      "at_min": 60,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0002",
+        "created_min": 56,
+        "title": "notifications stuck in a restart loop after OOM",
+        "body": "Memory on notifications grows ~80MB/h until the kernel OOM-killer takes it; the pod comes back, climbs, and dies again. Classic leak in the new image-resize worker.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 6,
+      "at_min": 60,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0002",
+        "root_cause": "memory_leak",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows a disk full issue on search-api worker, unrelated to this ticket.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 296
+      }
+    },
+    {
+      "seq": 7,
+      "at_min": 60,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0002",
+        "root_cause": "memory_leak"
+      }
+    },
+    {
+      "seq": 8,
+      "at_min": 65,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0003",
+        "created_min": 62,
+        "title": "Row counts mismatch between warehouse-sync and its replica",
+        "body": "Totals in the warehouse-sync morning extract are off by 0.4% versus the source of truth \u2014 a mismatch we cannot explain, and three files contain visibly corrupted UTF-8.",
+        "service": "warehouse-sync",
+        "channel": "internal",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 9,
+      "at_min": 65,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0003",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "Corrupted UTF-8 files in warehouse-sync morning extract",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 122
+      }
+    },
+    {
+      "seq": 10,
+      "at_min": 65,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0003",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 11,
+      "at_min": 75,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0004",
+        "created_min": 73,
+        "title": "notifications throttled by upstream provider",
+        "body": "Provider confirmed we are being throttled \u2014 burst allowance is 50 rps and we have been sending 190 rps since the nightly sync started. 429s until we back off.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 12,
+      "at_min": 75,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0004",
+        "root_cause": "upstream_rate_limit",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Throttling by upstream provider indicates a potential rate limiting issue.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 313
+      }
+    },
+    {
+      "seq": 13,
+      "at_min": 75,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0004",
+        "root_cause": "upstream_rate_limit"
+      }
+    },
+    {
+      "seq": 14,
+      "at_min": 80,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0005",
+        "created_min": 77,
+        "title": "Flapping alert: reporting health check",
+        "body": "Alert fired at 03:12 and auto-resolved 90 seconds later; a single probe from one region while all its neighbors stayed green. Looks like a network blip, no user impact seen.",
+        "service": "reporting",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 15,
+      "at_min": 80,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0005",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Single probe from one region while all its neighbors stayed green.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 557
+      }
+    },
+    {
+      "seq": 16,
+      "at_min": 80,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0005",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 17,
+      "at_min": 85,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0006",
+        "created_min": 82,
+        "title": "Disk usage on search-api at 97% and climbing",
+        "body": "Storage on the search-api box is at 99%; journals can't flush and the writer thread errors every few seconds. Needs a cleanup pass or a bigger disk today.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 18,
+      "at_min": 85,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0007",
+        "created_min": 85,
+        "title": "[auto-resolved] search-api latency alert",
+        "body": "Third blip today from the same synthetic on search-api; graphs are flat and there is no error-budget movement. Flapping monitor, not an incident.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 19,
+      "at_min": 85,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0006",
+        "root_cause": "disk_full",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Disk usage is at 99% and climbing",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 322
+      }
+    },
+    {
+      "seq": 20,
+      "at_min": 85,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0006",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 21,
+      "at_min": 85,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0007",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "No error-budget movement and flat graphs indicate a flapping monitor.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 565
+      }
+    },
+    {
+      "seq": 22,
+      "at_min": 85,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0007",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 23,
+      "at_min": 85,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-01",
+        "ticket_id": "T-0001",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 24,
+      "at_min": 85,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-01",
+        "ticket_id": "T-0006",
+        "root_cause": "disk_full"
+      }
+    },
+    {
+      "seq": 25,
+      "at_min": 85,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-02",
+        "ticket_id": "T-0005",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 26,
+      "at_min": 85,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-02",
+        "ticket_id": "T-0007",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 27,
+      "at_min": 85,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-01",
+        "root_cause": "disk_full",
+        "ticket_ids": [
+          "T-0001",
+          "T-0006"
+        ]
+      }
+    },
+    {
+      "seq": 28,
+      "at_min": 85,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-01",
+        "root_cause": "disk_full",
+        "rca": "Incident RCA for INC-01:\n\nSummary: Search API service became unresponsive due to disk full condition.\n\nTimeline:\n- Minute 51: Ticket T-0001 reported ENOSPC error on search-api worker.\n- Minute 82: Ticket T-0006 reported high disk usage on search-api, increasing rapidly.\n- Minute 85: All tickets were marked as terminal due to lack of response from the search-api service.\n\nAffected Services:\n- Search API\n\nRoot Cause:\nThe root cause was a disk full condition on one of the search-api worker nodes, leading to an increase in disk usage and eventually causing the service to become unresponsive.\n\nSuggested Corrective Action:\nIncrease the disk space allocation for the search-api worker nodes by 20% to prevent similar incidents in the future."
+      }
+    },
+    {
+      "seq": 29,
+      "at_min": 85,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-02",
+        "root_cause": "monitoring_false_alarm",
+        "ticket_ids": [
+          "T-0005",
+          "T-0007"
+        ]
+      }
+    },
+    {
+      "seq": 30,
+      "at_min": 85,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-02",
+        "root_cause": "monitoring_false_alarm",
+        "rca": "One-line summary: Monitoring system incorrectly triggered a false alarm for search-api latency.\n\nTimeline:\n- Minute 77: Reporting service reported flapping alert due to health check.\n- Minute 80: Search-api service triggered auto-resolution for latency alert.\n- Minute 85: All tickets marked as terminal, indicating the issue was resolved.\n\nAffected services: Reporting and Search-API services.\n\nRoot cause: The monitoring system incorrectly identified a false alarm for search-api latency.\n\nSuggested corrective action: Review and adjust the threshold values for search-api latency alerts to prevent similar false alarms in the future."
+      }
+    },
+    {
+      "seq": 31,
+      "at_min": 90,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0008",
+        "created_min": 86,
+        "title": "[auto-resolved] notifications latency alert",
+        "body": "Alert fired at 03:12 and auto-resolved 90 seconds later; a single probe from one region while all its neighbors stayed green. Looks like a network blip, no user impact seen.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 32,
+      "at_min": 90,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0008",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple disk full and memory leak issues, suggesting a possible system-wide issue.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 566
+      }
+    },
+    {
+      "seq": 33,
+      "at_min": 90,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0008",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 34,
+      "at_min": 100,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0009",
+        "created_min": 100,
+        "title": "Locked out of my account",
+        "body": "Requested a password reset twice and there is nothing in my inbox or spam folder. I need to get in before my shift starts at four.",
+        "service": "auth",
+        "channel": "customer",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 35,
+      "at_min": 100,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0009",
+        "root_cause": "password_reset_noise",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Potential security issue with password reset request",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 580
+      }
+    },
+    {
+      "seq": 36,
+      "at_min": 100,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0009",
+        "root_cause": "password_reset_noise"
+      }
+    },
+    {
+      "seq": 37,
+      "at_min": 190,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0010",
+        "created_min": 189,
+        "title": "Flapping alert: mobile-app health check",
+        "body": "Third blip today from the same synthetic on mobile-app; graphs are flat and there is no error-budget movement. Flapping monitor, not an incident.",
+        "service": "mobile-app",
+        "channel": "monitoring",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 38,
+      "at_min": 190,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0010",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "No error-budget movement and flat graphs indicate no actual issue.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 669
+      }
+    },
+    {
+      "seq": 39,
+      "at_min": 190,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0010",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 40,
+      "at_min": 190,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-03",
+        "ticket_id": "T-0008",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 41,
+      "at_min": 190,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-03",
+        "ticket_id": "T-0010",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 42,
+      "at_min": 190,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-03",
+        "root_cause": "monitoring_false_alarm",
+        "ticket_ids": [
+          "T-0008",
+          "T-0010"
+        ]
+      }
+    },
+    {
+      "seq": 43,
+      "at_min": 190,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-03",
+        "root_cause": "monitoring_false_alarm",
+        "rca": "Incident RCA for INC-03:\n\nSummary: False alarm triggered a widespread incident response, resulting in unnecessary ticket creation and resolution.\n\nTimeline:\n- Minute 86: Notification latency alert triggered due to high notification queue.\n- Minute 189: Mobile app flapping alert triggered due to failed health checks.\n- Minute 190: Monitoring system incorrectly identified both alerts as false alarms, triggering the incident response.\n\nAffected Services:\n- Notifications\n- Mobile App\n\nRoot Cause: The monitoring system's false alarm detection mechanism incorrectly identified the notifications latency and mobile app flapping alerts as critical issues.\n\nSuggested Corrective Action:\nImplement a more robust alert filtering mechanism to distinguish between legitimate and false alarms, reducing the likelihood of unnecessary incident responses."
+      }
+    },
+    {
+      "seq": 44,
+      "at_min": 195,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0011",
+        "created_min": 192,
+        "title": "search-api throttled by upstream provider",
+        "body": "Provider confirmed we are being throttled \u2014 burst allowance is 50 rps and we have been sending 190 rps since the nightly sync started. 429s until we back off.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 45,
+      "at_min": 195,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0011",
+        "root_cause": "upstream_rate_limit",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.9,
+        "rationale": "Throttled by upstream provider",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 432
+      }
+    },
+    {
+      "seq": 46,
+      "at_min": 195,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0011",
+        "root_cause": "upstream_rate_limit"
+      }
+    },
+    {
+      "seq": 47,
+      "at_min": 205,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0012",
+        "created_min": 205,
+        "title": "Unauthorized admin access attempt on warehouse-sync",
+        "body": "SIEM flagged 400+ suspicious login attempts on warehouse-sync from a single ASN, then one successful unauthorized session using a service account that should be dormant.",
+        "service": "warehouse-sync",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 48,
+      "at_min": 205,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0012",
+        "root_cause": "security_breach",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.9,
+        "rationale": "Unauthorized session using a dormant service account",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 265
+      }
+    },
+    {
+      "seq": 49,
+      "at_min": 205,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0012",
+        "root_cause": "security_breach"
+      }
+    },
+    {
+      "seq": 50,
+      "at_min": 215,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0013",
+        "created_min": 214,
+        "title": "[auto-resolved] mobile-app latency alert",
+        "body": "Alert fired at 03:12 and auto-resolved 90 seconds later; a single probe from one region while all its neighbors stayed green. Looks like a network blip, no user impact seen.",
+        "service": "mobile-app",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 51,
+      "at_min": 215,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0013",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple monitoring false alarms from search-api and mobile-app services.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 694
+      }
+    },
+    {
+      "seq": 52,
+      "at_min": 215,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0013",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 53,
+      "at_min": 225,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0014",
+        "created_min": 224,
+        "title": "Latency spike on search-api after cache flush",
+        "body": "p99 latency spike on search-api: cache TTLs all landed on the same second after the flush, so recompute storms every five minutes until we jitter them.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 54,
+      "at_min": 225,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0014",
+        "root_cause": "cache_stampede",
+        "priority": "P1",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple search-api tickets related to cache issues",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 344
+      }
+    },
+    {
+      "seq": 55,
+      "at_min": 225,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0014",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 56,
+      "at_min": 245,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0015",
+        "created_min": 241,
+        "title": "Flapping alert: notifications health check",
+        "body": "Third blip today from the same synthetic on notifications; graphs are flat and there is no error-budget movement. Flapping monitor, not an incident.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 57,
+      "at_min": 245,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0015",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "Flapping monitor indicates no incident.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 721
+      }
+    },
+    {
+      "seq": 58,
+      "at_min": 245,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0015",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 59,
+      "at_min": 245,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-04",
+        "ticket_id": "T-0013",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 60,
+      "at_min": 245,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-04",
+        "ticket_id": "T-0015",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 61,
+      "at_min": 245,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-04",
+        "root_cause": "monitoring_false_alarm",
+        "ticket_ids": [
+          "T-0013",
+          "T-0015"
+        ]
+      }
+    },
+    {
+      "seq": 62,
+      "at_min": 245,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-04",
+        "root_cause": "monitoring_false_alarm",
+        "rca": "Incident RCA for INC-04:\n\nOne-line summary: False alarm triggered a mass ticketing of all services, resulting in unnecessary downtime.\n\nTimeline:\n- Minute 214: Ticket T-0013 opened due to mobile-app latency alert\n- Minute 241: Ticket T-0015 opened due to flapping alert on notifications health check\n- Minute 245: All tickets were marked as terminal\n\nAffected services:\n- Mobile app\n- Notifications\n\nRoot cause: The root cause of the incident was a false alarm triggered by an incorrect monitoring configuration, which resulted in both the mobile-app and notifications services being ticketed out of caution.\n\nSuggested corrective action: Review and update the monitoring configuration to ensure that alerts are properly validated before triggering mass ticketing."
+      }
+    },
+    {
+      "seq": 63,
+      "at_min": 250,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0016",
+        "created_min": 248,
+        "title": "Row counts mismatch between reporting and its replica",
+        "body": "Totals in the reporting morning extract are off by 0.4% versus the source of truth \u2014 a mismatch we cannot explain, and three files contain visibly corrupted UTF-8.",
+        "service": "reporting",
+        "channel": "internal",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 64,
+      "at_min": 250,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0016",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.9,
+        "rationale": "Corrupted UTF-8 files in reporting extract",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 308
+      }
+    },
+    {
+      "seq": 65,
+      "at_min": 250,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0016",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 66,
+      "at_min": 255,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0017",
+        "created_min": 254,
+        "title": "Latency spike on search-api after cache flush",
+        "body": "p99 latency spike on search-api: cache TTLs all landed on the same second after the flush, so recompute storms every five minutes until we jitter them.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 67,
+      "at_min": 255,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0017",
+        "root_cause": "cache_stampede",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Recent queue digest shows multiple cache-related issues",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 374
+      }
+    },
+    {
+      "seq": 68,
+      "at_min": 255,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0017",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 69,
+      "at_min": 265,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0018",
+        "created_min": 265,
+        "title": "[auto-resolved] reporting latency alert",
+        "body": "Third blip today from the same synthetic on reporting; graphs are flat and there is no error-budget movement. Flapping monitor, not an incident.",
+        "service": "reporting",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 70,
+      "at_min": 265,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0018",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "No error-budget movement and flat graphs indicate no incident.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 745
+      }
+    },
+    {
+      "seq": 71,
+      "at_min": 265,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0018",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 72,
+      "at_min": 290,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0019",
+        "created_min": 290,
+        "title": "Latency spike on search-api after cache flush",
+        "body": "Cache node restarted at 13:10 and every key aged out at once; the search-api origin is taking 30x normal reads and p99 shows a latency spike from 90ms to 4.2s.",
+        "service": "search-api",
+        "channel": "internal",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 73,
+      "at_min": 290,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0019",
+        "root_cause": "cache_stampede",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Recent cache stampede on search-api after node restart.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 410
+      }
+    },
+    {
+      "seq": 74,
+      "at_min": 290,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0019",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 75,
+      "at_min": 305,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0020",
+        "created_min": 305,
+        "title": "notifications misconfigured after last night's change window",
+        "body": "The FEATURE_RETRY_MAX environment variable on notifications was set to '0' instead of '10' in the prod overlay; the YAML change went out with the 22:00 config push.",
+        "service": "notifications",
+        "channel": "internal",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 76,
+      "at_min": 305,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0020",
+        "root_cause": "config_typo",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "Environment variable misconfigured during config push.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 425
+      }
+    },
+    {
+      "seq": 77,
+      "at_min": 305,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0020",
+        "root_cause": "config_typo"
+      }
+    },
+    {
+      "seq": 78,
+      "at_min": 315,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0021",
+        "created_min": 313,
+        "title": "Flapping alert: reporting health check",
+        "body": "This check has been flapping all week \u2014 it fires on one missed poll, then shows auto-resolved before anyone opens a laptop. The threshold is likely too tight.",
+        "service": "reporting",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 79,
+      "at_min": 315,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0021",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Flapping alert is likely due to a temporary issue and can be resolved by checking the threshold.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 793
+      }
+    },
+    {
+      "seq": 80,
+      "at_min": 315,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0021",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 81,
+      "at_min": 315,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-05",
+        "ticket_id": "T-0018",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 82,
+      "at_min": 315,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-05",
+        "ticket_id": "T-0021",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 83,
+      "at_min": 315,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-05",
+        "root_cause": "monitoring_false_alarm",
+        "ticket_ids": [
+          "T-0018",
+          "T-0021"
+        ]
+      }
+    },
+    {
+      "seq": 84,
+      "at_min": 315,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-05",
+        "root_cause": "monitoring_false_alarm",
+        "rca": "Incident RCA for INC-05:\n\nSummary: False alarm triggered a mass ticket creation and resolution, causing significant disruption to services.\n\nTimeline:\n- Minute 265: Reporting latency alert raised by T-0018\n- Minute 313: Flapping alert raised by T-0021 due to reporting health check\n- Minute 315: All tickets marked as terminal\n\nAffected Services: Reporting service\n\nRoot Cause: The false alarm triggered a monitoring system, which in turn created and resolved multiple tickets in rapid succession.\n\nSuggested Corrective Action:\nImplement additional validation checks within the monitoring system to prevent similar false alarms from triggering mass ticket creation and resolution."
+      }
+    },
+    {
+      "seq": 85,
+      "at_min": 330,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0022",
+        "created_min": 329,
+        "title": "Can't reset my password after too many tries",
+        "body": "Requested a password reset twice and there is nothing in my inbox or spam folder. I need to get in before my shift starts at four.",
+        "service": "auth",
+        "channel": "customer",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 86,
+      "at_min": 330,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0022",
+        "root_cause": "password_reset_noise",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "No password reset email found in inbox or spam folder",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 809
+      }
+    },
+    {
+      "seq": 87,
+      "at_min": 330,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0022",
+        "root_cause": "password_reset_noise"
+      }
+    },
+    {
+      "seq": 88,
+      "at_min": 345,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0023",
+        "created_min": 342,
+        "title": "Single-poll blip on the search-api probe",
+        "body": "Third blip today from the same synthetic on search-api; graphs are flat and there is no error-budget movement. Flapping monitor, not an incident.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 89,
+      "at_min": 345,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0023",
+        "root_cause": "cache_stampede",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent blip on search-api probe",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 822
+      }
+    },
+    {
+      "seq": 90,
+      "at_min": 345,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0023",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 91,
+      "at_min": 345,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-06",
+        "ticket_id": "T-0014",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 92,
+      "at_min": 345,
+      "kind": "clustered",
+      "data": {
+        "incident_id": "INC-06",
+        "ticket_id": "T-0023",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 93,
+      "at_min": 345,
+      "kind": "resolved",
+      "data": {
+        "incident_id": "INC-06",
+        "root_cause": "cache_stampede",
+        "ticket_ids": [
+          "T-0014",
+          "T-0023"
+        ]
+      }
+    },
+    {
+      "seq": 94,
+      "at_min": 345,
+      "kind": "rca_written",
+      "data": {
+        "incident_id": "INC-06",
+        "root_cause": "cache_stampede",
+        "rca": "One-line summary: Cache stampede caused latency spikes and single-poll blips on search-api.\n\nTimeline:\n345: Incident opened due to multiple tickets related to search-api issues.\n224: T-0014 reported latency spike on search-api after cache flush.\n342: T-0023 reported single-poll blip on the search-api probe.\n345: All tickets were marked as terminal, and the incident was closed.\n\nAffected services:\nSearch API\n\nRoot cause:\nCache stampede due to a sudden increase in requests causing the cache to overflow, leading to latency spikes and single-poll blips.\n\nSuggested corrective action:\nImplement a more robust cache eviction policy with a longer TTL (time-to-live) to reduce the likelihood of cache stampedes."
+      }
+    },
+    {
+      "seq": 95,
+      "at_min": 355,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0024",
+        "created_min": 355,
+        "title": "Corrupted records detected in the warehouse-sync export",
+        "body": "Totals in the warehouse-sync morning extract are off by 0.4% versus the source of truth \u2014 a mismatch we cannot explain, and three files contain visibly corrupted UTF-8.",
+        "service": "warehouse-sync",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 96,
+      "at_min": 355,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0024",
+        "root_cause": "data_corruption",
+        "priority": "P2",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.7,
+        "rationale": "Corrupted UTF-8 files detected in warehouse-sync export",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 415
+      }
+    },
+    {
+      "seq": 97,
+      "at_min": 355,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0024",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 98,
+      "at_min": 370,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0025",
+        "created_min": 366,
+        "title": "ENOSPC: no space left on device on warehouse-sync worker",
+        "body": "Batch export on warehouse-sync dying with 'no space left on device'. Temp files from Friday's run were never cleaned up; 40GB of scratch sitting on a 50GB disk.",
+        "service": "warehouse-sync",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 99,
+      "at_min": 370,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0025",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.9,
+        "rationale": "Warehouse-sync export issue indicates potential data integrity problem.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 606
+      }
+    },
+    {
+      "seq": 100,
+      "at_min": 370,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0025",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 101,
+      "at_min": 375,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0026",
+        "created_min": 373,
+        "title": "Possible breach: anomalous data export from payments",
+        "body": "The honeytoken for the payments vault tripped at 02:41. Unauthorized read of a canary credential \u2014 that is a breach indicator, not noise. Paging secops.",
+        "service": "payments",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 102,
+      "at_min": 375,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0027",
+        "created_min": 374,
+        "title": "Single-poll blip on the search-api probe",
+        "body": "Third blip today from the same synthetic on search-api; graphs are flat and there is no error-budget movement. Flapping monitor, not an incident.",
+        "service": "search-api",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 103,
+      "at_min": 375,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0026",
+        "root_cause": "security_breach",
+        "priority": "P0",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 1.0,
+        "rationale": "Unauthorized read of a canary credential",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 433
+      }
+    },
+    {
+      "seq": 104,
+      "at_min": 375,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0026",
+        "root_cause": "security_breach"
+      }
+    },
+    {
+      "seq": 105,
+      "at_min": 375,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0027",
+        "root_cause": "cache_stampede",
+        "priority": "P3",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.8,
+        "rationale": "Recent history of similar issues",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 854
+      }
+    },
+    {
+      "seq": 106,
+      "at_min": 375,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0027",
+        "root_cause": "cache_stampede"
+      }
+    },
+    {
+      "seq": 107,
+      "at_min": 380,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0028",
+        "created_min": 378,
+        "title": "Possible breach: anomalous data export from auth",
+        "body": "Egress from the auth admin host is 20x baseline to an unknown IP after an unauthorized token grant. Treating it as a potential breach until proven otherwise.",
+        "service": "auth",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 108,
+      "at_min": 380,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0028",
+        "root_cause": "security_breach",
+        "priority": "P0",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 1.0,
+        "rationale": "Egress from auth admin host is 20x baseline to an unknown IP after unauthorized token grant.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 438
+      }
+    },
+    {
+      "seq": 109,
+      "at_min": 380,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0028",
+        "root_cause": "security_breach"
+      }
+    },
+    {
+      "seq": 110,
+      "at_min": 395,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0029",
+        "created_min": 395,
+        "title": "Single-poll blip on the notifications probe",
+        "body": "Third blip today from the same synthetic on notifications; graphs are flat and there is no error-budget movement. Flapping monitor, not an incident.",
+        "service": "notifications",
+        "channel": "monitoring",
+        "reported_severity": "sev4"
+      }
+    },
+    {
+      "seq": 111,
+      "at_min": 395,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0029",
+        "root_cause": "monitoring_false_alarm",
+        "priority": "P2",
+        "escalate": false,
+        "resolve": true,
+        "confidence": 0.9,
+        "rationale": "No error-budget movement and flat graphs indicate no incident.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 875
+      }
+    },
+    {
+      "seq": 112,
+      "at_min": 395,
+      "kind": "resolved",
+      "data": {
+        "ticket_id": "T-0029",
+        "root_cause": "monitoring_false_alarm"
+      }
+    },
+    {
+      "seq": 113,
+      "at_min": 400,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0030",
+        "created_min": 400,
+        "title": "Vendor is rate limiting warehouse-sync calls",
+        "body": "Outbound calls from warehouse-sync hitting 429 Too Many Requests; the vendor dashboard shows us at 120% of the contracted rate limit. Retries are amplifying it.",
+        "service": "warehouse-sync",
+        "channel": "monitoring",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 114,
+      "at_min": 400,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0030",
+        "root_cause": "queue_backlog",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Outbound calls from warehouse-sync hitting 429 Too Many Requests; retries are amplifying it.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 640
+      }
+    },
+    {
+      "seq": 115,
+      "at_min": 400,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0030",
+        "root_cause": "queue_backlog"
+      }
+    },
+    {
+      "seq": 116,
+      "at_min": 415,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0031",
+        "created_min": 413,
+        "title": "Row counts mismatch between warehouse-sync and its replica",
+        "body": "The nightly integrity check on warehouse-sync flags 1,842 rows with a checksum mismatch against source, and the delta grows every run. Halting downstream loads until we know the blast radius.",
+        "service": "warehouse-sync",
+        "channel": "monitoring",
+        "reported_severity": "sev3"
+      }
+    },
+    {
+      "seq": 117,
+      "at_min": 415,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0031",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Warehouse-sync integrity check indicates corrupted records detected.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 473
+      }
+    },
+    {
+      "seq": 118,
+      "at_min": 415,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0031",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 119,
+      "at_min": 430,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0032",
+        "created_min": 430,
+        "title": "Row counts mismatch between reporting and its replica",
+        "body": "Totals in the reporting morning extract are off by 0.4% versus the source of truth \u2014 a mismatch we cannot explain, and three files contain visibly corrupted UTF-8.",
+        "service": "reporting",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 120,
+      "at_min": 430,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0032",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Row counts mismatch indicates data integrity issue",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 490
+      }
+    },
+    {
+      "seq": 121,
+      "at_min": 430,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0032",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 122,
+      "at_min": 445,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0033",
+        "created_min": 442,
+        "title": "Corrupted records detected in the warehouse-sync export",
+        "body": "Totals in the warehouse-sync morning extract are off by 0.4% versus the source of truth \u2014 a mismatch we cannot explain, and three files contain visibly corrupted UTF-8.",
+        "service": "warehouse-sync",
+        "channel": "monitoring",
+        "reported_severity": "sev2"
+      }
+    },
+    {
+      "seq": 123,
+      "at_min": 445,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0033",
+        "root_cause": "data_corruption",
+        "priority": "P3",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 0.8,
+        "rationale": "Corrupted records detected in warehouse-sync export",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 502
+      }
+    },
+    {
+      "seq": 124,
+      "at_min": 445,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0033",
+        "root_cause": "data_corruption"
+      }
+    },
+    {
+      "seq": 125,
+      "at_min": 460,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0034",
+        "created_min": 460,
+        "title": "Vendor is rate limiting warehouse-sync calls",
+        "body": "Provider confirmed we are being throttled \u2014 burst allowance is 50 rps and we have been sending 190 rps since the nightly sync started. 429s until we back off.",
+        "service": "warehouse-sync",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 126,
+      "at_min": 460,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0034",
+        "root_cause": "queue_backlog",
+        "priority": "P0",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 1.0,
+        "rationale": "Vendor is rate limiting warehouse-sync calls",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 700
+      }
+    },
+    {
+      "seq": 127,
+      "at_min": 460,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0034",
+        "root_cause": "queue_backlog"
+      }
+    },
+    {
+      "seq": 128,
+      "at_min": 465,
+      "kind": "ticket_created",
+      "data": {
+        "id": "T-0035",
+        "created_min": 465,
+        "title": "Suspicious login pattern against payments accounts",
+        "body": "SIEM flagged 400+ suspicious login attempts on payments from a single ASN, then one successful unauthorized session using a service account that should be dormant.",
+        "service": "payments",
+        "channel": "internal",
+        "reported_severity": "sev1"
+      }
+    },
+    {
+      "seq": 129,
+      "at_min": 465,
+      "kind": "triaged",
+      "data": {
+        "ticket_id": "T-0035",
+        "root_cause": "security_breach",
+        "priority": "P0",
+        "escalate": true,
+        "resolve": false,
+        "confidence": 1.0,
+        "rationale": "Suspicious login pattern against payments accounts indicates potential security breach.",
+        "backend": "ollama:llama3.2",
+        "sla_deadline_min": 525
+      }
+    },
+    {
+      "seq": 130,
+      "at_min": 465,
+      "kind": "escalated",
+      "data": {
+        "ticket_id": "T-0035",
+        "root_cause": "security_breach"
+      }
+    },
+    {
+      "seq": 131,
+      "at_min": 480,
+      "kind": "shift_end",
+      "data": {
+        "tickets": 35,
+        "new": 0,
+        "triaged": 0,
+        "resolved": 18,
+        "escalated": 17,
+        "sla_breached": 0,
+        "incidents": 6,
+        "incidents_resolved": 6
+      }
+    }
+  ],
+  "scorecard": {
+    "scenario": "fog",
+    "backend": "ollama:llama3.2",
+    "seed": 7,
+    "tickets": 35,
+    "triage_accuracy": 0.8571428571428571,
+    "priority_exact": 0.42857142857142855,
+    "priority_within_one": 0.7142857142857143,
+    "missed_p0": 0,
+    "escalation_precision": 0.5294117647058824,
+    "escalation_recall": 0.9,
+    "cluster_accuracy": 1.0,
+    "sla_breach_rate": 0.0,
+    "resolved_rate": 0.5142857142857142,
+    "score": 81.44117647058823
+  }
+}
